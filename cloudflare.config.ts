@@ -8,9 +8,9 @@ export default defineConfig({
 		entrypoint: "./src/worker.ts",
 		// Site imports and exports need Workers Paid; Free's 10 ms CPU limit is unsuitable for media hashing.
 		// For larger transfers, optionally set a higher CPU limit and redeploy after changing the plan or setting.
-		// limits: {
-		// 	cpuMs: 300000,
-		// },
+		 limits: {
+		 	cpuMs: 300000,
+		 },
 		triggers: [
 			triggers.scheduled({
 				schedule: "* * * * *",
