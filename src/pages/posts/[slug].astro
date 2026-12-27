@@ -17,13 +17,18 @@ import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
-const slug = decodeSlug(Astro.params.slug);
+let postLookup = await getEmDashEntry("posts", slug);
 
-if (!slug) {
-	return Astro.rewrite("/404");
+if (!postLookup.entry && !postLookup.error) {
+  const wordpressSlug = encodeURIComponent(slug)
+    .replace(/%[0-9A-F]{2}/g, (part) => part.toLowerCase());
+
+  if (wordpressSlug !== slug) {
+    postLookup = await getEmDashEntry("posts", wordpressSlug);
+  }
 }
 
-const { entry: post, error, cacheHint } = await getEmDashEntry("posts", slug);
+const { entry: post, error, cacheHint } = postLookup;
 if (error) throw error;
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
