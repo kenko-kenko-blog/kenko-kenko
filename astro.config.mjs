@@ -7,6 +7,10 @@ import { Features } from "lightningcss";
 
 export default defineConfig({
 	output: "server",
+		i18n: {
+  defaultLocale: "en",
+  locales: ["en", "ja"],
+},
 	adapter: cloudflare(),
 	image: {
 		layout: "constrained",
