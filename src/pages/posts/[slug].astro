@@ -16,7 +16,11 @@ import { formatDate } from "../../utils/locale";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
+const slug = decodeSlug(Astro.params.slug);
 
+if (!slug) {
+  return Astro.rewrite("/404");
+}
 let postLookup = await getEmDashEntry("posts", slug);
 
 if (!postLookup.entry && !postLookup.error) {
